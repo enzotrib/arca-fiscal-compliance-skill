@@ -1,0 +1,7 @@
+interface:
+  display_name: "ARCA Fiscal Compliance"
+  short_description: "AFIP/ARCA fiscal document guardrails for Argentine electronic invoicing"
+  default_prompt: "Use $arca-fiscal-compliance to review or implement ARCA-compliant invoice, credit note, and debit note behavior."
+
+policy:
+  allow_implicit_invocation: true
