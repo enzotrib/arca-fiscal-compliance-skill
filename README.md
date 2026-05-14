@@ -8,6 +8,8 @@ Cubre facturas, notas de crédito, notas de débito, emisión de CAE/CAEA, integ
 
 Una skill es un conjunto de instrucciones empaquetadas como archivos Markdown que un asistente de IA carga dinámicamente para mejorar su rendimiento en tareas especializadas. En lugar de explicar las reglas fiscales argentinas en cada conversación, la skill las tiene disponibles y las aplica automáticamente cuando son relevantes.
 
+El formato sigue el estándar abierto [Agent Skills](https://agentskills.io), adoptado por Claude Code, Codex CLI, Cursor, Gemini CLI y otras herramientas.
+
 ## ¿Para quién es?
 
 Para cualquier desarrollador o equipo que trabaje con facturación electrónica argentina, sin importar el stack tecnológico. La skill es **agnóstica a la tecnología** — aplica igual si el proyecto usa PHP, JavaScript, Python, Java, .NET, Ruby, Go, o cualquier otro lenguaje.
@@ -15,7 +17,7 @@ Para cualquier desarrollador o equipo que trabaje con facturación electrónica 
 ## Estructura
 
 ```
-arca-fiscal-compliance/
+arca-fiscal-compliance-skill/
 ├── SKILL.md                            # Archivo principal de la skill
 ├── references/
 │   └── arca-fiscal-rules.md            # Reglas detalladas, URLs oficiales, códigos, patrones
@@ -25,23 +27,29 @@ arca-fiscal-compliance/
 
 ## Instalación
 
-### Claude.ai (web)
+### Claude.ai (web y desktop)
+
+> Requiere que **Code execution and file creation** esté habilitado.
 
 1. Descargá este repositorio como ZIP (botón verde **Code** → **Download ZIP**).
-2. Abrí [claude.ai](https://claude.ai) → ícono de perfil → **Settings** → **Features** → **Skills**.
-3. Asegurate de que **Code execution and file creation** esté activado.
-4. Hacé clic en **"+"** → **"+ Create skill"** → subí el ZIP.
+2. En Claude, andá a **Customize** → **Skills**.
+3. Hacé clic en **"+"** → **"+ Create skill"**.
+4. Subí el archivo ZIP.
 5. La skill aparece en tu lista y se activa/desactiva con un toggle.
 
-> **Nota:** Las custom skills en claude.ai son individuales por usuario. En planes Team/Enterprise se pueden compartir con la organización.
+> **Nota:** Las custom skills que subís son privadas de tu cuenta. En planes Team/Enterprise, los owners pueden provisionar skills para toda la organización desde **Organization settings > Skills**. El sharing entre colegas está desactivado por defecto.
+
+Para más detalles, consultá la [guía oficial de Skills en Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 ### Claude Code (terminal)
+
+Las skills en Claude Code siguen el estándar [Agent Skills](https://code.claude.com/docs/en/skills) y se cargan automáticamente al inicio de sesión.
 
 **Instalación personal** (disponible en todos tus proyectos):
 
 ```bash
 # Clonar directo a tu carpeta de skills
-git clone https://github.com/TU_USUARIO/arca-fiscal-compliance.git ~/.claude/skills/arca-fiscal-compliance
+git clone https://github.com/enzotrib/arca-fiscal-compliance-skill.git ~/.claude/skills/arca-fiscal-compliance
 ```
 
 **Instalación por proyecto** (compartida con el equipo via git):
@@ -49,22 +57,34 @@ git clone https://github.com/TU_USUARIO/arca-fiscal-compliance.git ~/.claude/ski
 ```bash
 # Desde la raíz de tu proyecto
 mkdir -p .claude/skills
-git clone https://github.com/TU_USUARIO/arca-fiscal-compliance.git .claude/skills/arca-fiscal-compliance
+git clone https://github.com/enzotrib/arca-fiscal-compliance-skill.git .claude/skills/arca-fiscal-compliance
 
 # Commitear para que todo el equipo la tenga
 git add .claude/skills/
 git commit -m "Add ARCA fiscal compliance skill"
 ```
 
-> Reiniciá Claude Code después de instalar. Las skills se cargan al inicio de sesión.
+> Reiniciá Claude Code después de instalar. Podés verificar que se cargó con `/skills` en la terminal.
+
+**Desinstalar:**
+
+```bash
+# Personal
+rm -rf ~/.claude/skills/arca-fiscal-compliance
+
+# Por proyecto
+rm -rf .claude/skills/arca-fiscal-compliance
+```
 
 ### Claude API
 
-Subí la skill como ZIP a través de la [Skills API](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). Las skills subidas por API están disponibles para todo el workspace.
+Las skills se pueden usar via la API con el tool de code execution. Usá los endpoints `/v1/skills` para subir skills custom a tu workspace (quedan disponibles para todos los miembros).
 
-### Otros asistentes compatibles con SKILL.md
+Documentación: [Agent Skills API](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview).
 
-La skill sigue el [estándar Agent Skills](https://agentskills.io), por lo que es compatible con cualquier herramienta que soporte el formato `SKILL.md` (Codex CLI, Cursor, Gemini CLI, etc.). Copiá la carpeta al directorio de skills de tu herramienta.
+### Otros agentes compatibles (Codex CLI, Cursor, Gemini CLI, etc.)
+
+La skill sigue el [estándar abierto Agent Skills](https://agentskills.io), por lo que es compatible con cualquier herramienta que soporte el formato `SKILL.md`. Copiá la carpeta al directorio de skills de tu herramienta.
 
 ## ¿Cómo funciona?
 
@@ -84,6 +104,13 @@ La skill guía al asistente para que:
 - Maneje idempotencia y reintentos de forma segura.
 - Consulte `FECompUltimoAutorizado` antes de asignar números.
 
+## Nota sobre la description
+
+La `description` en el YAML frontmatter de `SKILL.md` tiene dos variantes según la plataforma:
+
+- **Claude.ai:** El límite es de 200 caracteres. Si subís la skill a claude.ai y la description excede ese límite, puede ser truncada. En el `SKILL.md` se incluye una versión corta optimizada.
+- **Claude Code:** No tiene límite estricto, pero se recomienda mantenerla concisa. La description larga está en un comentario dentro del archivo para quienes la prefieran.
+
 ## Documentación oficial de referencia
 
 La skill apunta a fuentes oficiales verificadas. Las principales:
@@ -91,12 +118,19 @@ La skill apunta a fuentes oficiales verificadas. Las principales:
 | Recurso | URL |
 |---|---|
 | Portal Web Services SOAP | https://www.afip.gob.ar/ws/ |
+| WS Factura Electrónica — Manuales | https://www.afip.gob.ar/ws/documentacion/ws-factura-electronica.asp |
 | Manual del desarrollador wsfev1 (PDF) | https://www.afip.gob.ar/ws/documentacion/manuales/manual-desarrollador-ARCA-COMPG-v4-0.pdf |
 | Especificación técnica WSAA (PDF) | https://www.afip.gob.ar/ws/wsaa/especificacion_tecnica_wsaa_1.2.2.pdf |
 | Tablas del sistema (tipos, IVA, monedas) | https://www.afip.gob.ar/fe/ayuda/tablas.asp |
 | Homologación externa (testing) | https://www.afip.gob.ar/ws/documentacion/homologacion-externa.asp |
 
 La lista completa está en [`references/arca-fiscal-rules.md`](references/arca-fiscal-rules.md).
+
+## Seguridad
+
+Como toda skill, esta incluye instrucciones que Claude ejecuta en un entorno con acceso al filesystem. Revisá siempre el contenido de `SKILL.md` y los archivos en `references/` antes de instalar. Solo instalá skills de fuentes en las que confiás.
+
+Para más información sobre consideraciones de seguridad, consultá la [documentación de Anthropic sobre seguridad en code execution](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 ## Contribuciones
 

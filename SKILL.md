@@ -1,7 +1,11 @@
 ---
 name: arca-fiscal-compliance
-description: Use when designing, reviewing, or implementing Argentine fiscal documents for AFIP/ARCA electronic invoicing systems. Covers invoices, credit notes, debit notes, CAE/CAEA issuance, WSFE/WSAA integration, immutable fiscal fields, associated vouchers (CbtesAsoc), frontend form locking, backend validation, idempotency, audit trails, voucher type codes, and compliance-oriented PRDs or QA checklists. Trigger this skill whenever the user mentions AFIP, ARCA, factura electrónica, nota de crédito, nota de débito, CAE, CAEA, wsfev1, wsfe, wsaa, CbtesAsoc, comprobante fiscal, punto de venta electrónico, or any Argentine tax invoicing topic, even if they don't explicitly ask for compliance guidance.
+description: Guide Argentine AFIP/ARCA fiscal compliance — invoices, credit/debit notes, CAE, WSFE/WSAA, CbtesAsoc, validation, audit. Activate on any mention of factura electrónica, ARCA, AFIP, or tax invoicing.
 ---
+
+<!-- Extended description for Claude Code (no char limit):
+Use when designing, reviewing, or implementing Argentine fiscal documents for AFIP/ARCA electronic invoicing systems. Covers invoices, credit notes, debit notes, CAE/CAEA issuance, WSFE/WSAA integration, immutable fiscal fields, associated vouchers (CbtesAsoc), frontend form locking, backend validation, idempotency, audit trails, voucher type codes, and compliance-oriented PRDs or QA checklists. Trigger this skill whenever the user mentions AFIP, ARCA, factura electrónica, nota de crédito, nota de débito, CAE, CAEA, wsfev1, wsfe, wsaa, CbtesAsoc, comprobante fiscal, punto de venta electrónico, or any Argentine tax invoicing topic, even if they don't explicitly ask for compliance guidance.
+-->
 
 # ARCA Fiscal Compliance
 
